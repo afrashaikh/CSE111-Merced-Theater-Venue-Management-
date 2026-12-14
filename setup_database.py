@@ -47,6 +47,9 @@ def setup_database():
         venue_id INTEGER NOT NULL,
         manager_id INTEGER NOT NULL,
         rebooked_from_event_id INTEGER,
+        booked_by TEXT,
+        venue_approval TEXT DEFAULT 'PENDING',
+        manager_approval TEXT DEFAULT 'PENDING',
         FOREIGN KEY (venue_id) REFERENCES Venues(venue_id)
         ON UPDATE CASCADE ON DELETE RESTRICT,
         FOREIGN KEY (manager_id) REFERENCES EventManagers(manager_id)
@@ -83,7 +86,12 @@ def setup_database():
         customer_name VARCHAR(100) NOT NULL,
         sale_date DATETIME DEFAULT CURRENT_TIMESTAMP,
         total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.0
-        CHECK (total_amount >= 0.0)
+        CHECK (total_amount >= 0.0),
+        cardholder_name TEXT,
+        card_last4 TEXT,
+        card_exp_month INTEGER,
+        card_exp_year INTEGER,
+        payment_status TEXT
     );
 
     CREATE TABLE IF NOT EXISTS SaleItems (

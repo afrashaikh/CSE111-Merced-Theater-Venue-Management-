@@ -119,3 +119,18 @@ INSERT INTO SaleItems (sale_id, ticket_type_id, quantity, unit_price) VALUES
 (15, 10, 1, 45.00),
 (16, 19, 2, 15.00),
 (17, 20, 2, 20.00);
+
+-- Existing sample events count as fully approved and owned by their manager
+UPDATE Events
+SET venue_approval = 'APPROVED',
+    manager_approval = 'APPROVED',
+    booked_by = (SELECT name FROM EventManagers
+                 WHERE EventManagers.manager_id = Events.manager_id);
+
+-- Simulated payment details for the sample sales
+UPDATE TicketSales
+SET cardholder_name = customer_name,
+    card_last4 = printf('%04d', 1000 + sale_id),
+    card_exp_month = 12,
+    card_exp_year = 2029,
+    payment_status = 'SIMULATED';
